@@ -140,8 +140,16 @@ export function getPublicCoverUrl(path) {
   return `${SUPABASE_URL}/storage/v1/object/public/portfolio/${path}`;
 }
 
+const EXT_BY_TYPE = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+};
+
 export async function uploadCover(authToken, file) {
-  const ext = file.name.split(".").pop();
+  // extensão definida pelo tipo real do arquivo, não pelo nome
+  const ext = EXT_BY_TYPE[file.type];
+  if (!ext) throw new Error("Formato não suportado. Use JPG, PNG ou WebP.");
   const filename = `${crypto.randomUUID()}.${ext}`;
   const objectPath = `covers/${filename}`;
   const url = `${SUPABASE_URL}/storage/v1/object/portfolio/${objectPath}`;
@@ -151,7 +159,7 @@ export async function uploadCover(authToken, file) {
     headers: {
       apikey: SUPABASE_ANON_KEY,
       Authorization: `Bearer ${authToken}`,
-      "Content-Type": file.type || "application/octet-stream",
+      "Content-Type": file.type,
       "x-upsert": "false",
     },
     body: file,

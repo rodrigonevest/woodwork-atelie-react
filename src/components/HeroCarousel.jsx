@@ -33,8 +33,14 @@ function HeroCarousel() {
               <div className="carousel-overlay">
                 <img
                   src={slide.image}
+                  srcSet={slide.srcSet}
+                  sizes="100vw"
+                  width="1920"
+                  height="1280"
                   className="d-block w-100 carousel-img"
                   alt={slide.alt}
+                  fetchPriority={index === 0 ? "high" : "low"}
+                  decoding={index === 0 ? "sync" : "async"}
                 />
                 <div className="carousel-overlay-bg"></div>
               </div>

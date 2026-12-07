@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import HeroCarousel from "../components/HeroCarousel";
 import LeadModal from "../components/LeadModal";
-import caricatura from "../assets/img/caricatura.webp";
+import caricatura from "../assets/img/caricatura-150.webp";
 import { homeContent, companyInfo } from "../data/content";
 
 export default function Home() {
@@ -14,6 +14,7 @@ export default function Home() {
             alt={`Caricatura ${companyInfo.name}`}
             className="me-3"
             width="75"
+            height="113"
           />
           <h1 className="text-center font-logo">{homeContent.welcomeTitle}</h1>
         </div>

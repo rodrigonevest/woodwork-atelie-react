@@ -7,6 +7,8 @@ export default function ProjectCard({ title, category, image, description }) {
             src={image}
             className="card-img-top project-card-img"
             alt={title}
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <div className="card-body text-center">

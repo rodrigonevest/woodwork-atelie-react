@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { navigationLinks, companyInfo } from "../data/content";
-import logo from "../assets/img/logo_branca.webp";
+import logo from "../assets/img/logo_branca-80.webp";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -31,6 +31,7 @@ function Navbar() {
             src={logo}
             alt={`Logo ${companyInfo.name}`}
             width="40"
+            height="40"
             className="me-2"
           />
           <span className="font-display tracking-wide">{companyInfo.name}</span>
