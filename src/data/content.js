@@ -1,10 +1,28 @@
-import slide1 from "../assets/img/slide-1.webp";
-import slide2 from "../assets/img/slide-2.webp";
-import slide3 from "../assets/img/slide-3.webp";
+import slide1_640 from "../assets/img/slide-1-640.webp";
+import slide1_1024 from "../assets/img/slide-1-1024.webp";
+import slide1_1600 from "../assets/img/slide-1-1600.webp";
+import slide1_1920 from "../assets/img/slide-1-1920.webp";
+import slide2_640 from "../assets/img/slide-2-640.webp";
+import slide2_1024 from "../assets/img/slide-2-1024.webp";
+import slide2_1600 from "../assets/img/slide-2-1600.webp";
+import slide2_1920 from "../assets/img/slide-2-1920.webp";
+import slide3_640 from "../assets/img/slide-3-640.webp";
+import slide3_1024 from "../assets/img/slide-3-1024.webp";
+import slide3_1600 from "../assets/img/slide-3-1600.webp";
+import slide3_1920 from "../assets/img/slide-3-1920.webp";
 import project1 from "../assets/img/teste.webp";
-import artesao from "../assets/img/artesao.webp";
-import madeira from "../assets/img/madeira_sobre.webp";
-import tabua from "../assets/img/tabua.webp";
+import artesao450 from "../assets/img/artesao-450.webp";
+import artesao900 from "../assets/img/artesao-900.webp";
+import madeira450 from "../assets/img/madeira_sobre-450.webp";
+import madeira900 from "../assets/img/madeira_sobre-900.webp";
+import tabua450 from "../assets/img/tabua-450.webp";
+import tabua900 from "../assets/img/tabua-900.webp";
+
+// Monta o atributo srcset a partir de { largura: url }
+const srcSet = (variants) =>
+  Object.entries(variants)
+    .map(([w, url]) => `${url} ${w}w`)
+    .join(", ");
 
 export const companyInfo = {
   name: "Maikon Ateliê da Madeira",
@@ -91,19 +109,22 @@ export const notFoundContent = {
 export const carouselSlides = [
   {
     id: 1,
-    image: slide1,
+    image: slide1_1024,
+    srcSet: srcSet({ 640: slide1_640, 1024: slide1_1024, 1600: slide1_1600, 1920: slide1_1920 }),
     alt: "Tábuas de corte artesanais com carne e faca",
     text: "Tábuas artesanais para quem valoriza o churrasco de verdade.",
   },
   {
     id: 2,
-    image: slide2,
+    image: slide2_1024,
+    srcSet: srcSet({ 640: slide2_640, 1024: slide2_1024, 1600: slide2_1600, 1920: slide2_1920 }),
     alt: "Trabalho manual em madeira detalhado",
     text: "Cada detalhe feito à mão.",
   },
   {
     id: 3,
-    image: slide3,
+    image: slide3_1024,
+    srcSet: srcSet({ 640: slide3_640, 1024: slide3_1024, 1600: slide3_1600, 1920: slide3_1920 }),
     alt: "Mesa posta com tábuas de madeira e alimentos",
     text: "Presente nas melhores histórias.",
   },
@@ -130,16 +151,19 @@ export const aboutItems = [
   {
     id: 1,
     title: "Artesão em sua oficina",
-    image: artesao,
+    image: artesao450,
+    srcSet: srcSet({ 253: artesao450, 506: artesao900 }),
   },
   {
     id:2,
     title:"Detalhes do trabalho em madeira",
-    image: madeira,
+    image: madeira450,
+    srcSet: srcSet({ 675: madeira450, 1350: madeira900 }),
   },
   {
     id:3,
     title:"Tábuas de madeira para uso diário",
-    image: tabua,
+    image: tabua450,
+    srcSet: srcSet({ 675: tabua450, 1350: tabua900 }),
   },
 ];

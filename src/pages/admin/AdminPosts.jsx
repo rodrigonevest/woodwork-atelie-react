@@ -9,6 +9,7 @@ import {
   updatePost,
   uploadCover,
 } from "../../lib/supabaseHttp";
+import { resizeImage } from "../../utils/resizeImage";
 
 function formatDate(dt) {
   try {
@@ -111,7 +112,8 @@ export default function AdminPosts() {
       let cover_url = editing?.cover_url ?? null;
 
       if (coverFile) {
-        const uploaded = await uploadCover(token, coverFile);
+        const optimized = await resizeImage(coverFile);
+        const uploaded = await uploadCover(token, optimized);
         cover_url = uploaded.publicUrl;
       }
 
@@ -240,7 +242,7 @@ export default function AdminPosts() {
                   <input
                     className="form-control"
                     type="file"
-                    accept="image/*"
+                    accept="image/jpeg,image/png,image/webp"
                     onChange={(e) => setCoverFile(e.target.files?.[0] ?? null)}
                   />
                 </div>

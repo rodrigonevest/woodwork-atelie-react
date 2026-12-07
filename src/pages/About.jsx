@@ -1,5 +1,18 @@
-import { aboutItems } from "../data/content";
-import { companyInfo } from "../data/content";
+import { aboutItems, companyInfo } from "../data/content";
+
+function AboutImage({ item }) {
+  if (!item) return null;
+  return (
+    <img
+      src={item.image}
+      srcSet={item.srcSet}
+      sizes="(min-width: 1400px) 318px, (min-width: 768px) 25vw, 50vw"
+      alt={item.title}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
 
 export default function About() {
   return (
@@ -37,10 +50,7 @@ export default function About() {
 
           <div className="col-md-6 text-center">
             <div className="border about-image rounded p-2">
-              <img
-                src={aboutItems.find(item => item.id === 1)?.image}
-                alt={aboutItems.find(item => item.id === 1)?.title}
-              />
+              <AboutImage item={aboutItems.find((item) => item.id === 1)} />
             </div>
           </div>
         </div>
@@ -50,10 +60,7 @@ export default function About() {
         <div className="row align-items-center">
           <div className="col-md-6 text-center mb-4 mb-md-0">
             <div className="border about-image rounded p-2">
-              <img
-                src={aboutItems.find(item => item.id === 2)?.image}
-                alt={aboutItems.find(item => item.id === 2)?.title}
-              />
+              <AboutImage item={aboutItems.find((item) => item.id === 2)} />
             </div>
           </div>
 
@@ -105,10 +112,7 @@ export default function About() {
 
           <div className="col-md-6 text-center">
             <div className="border about-image rounded p-2">
-              <img
-                src={aboutItems.find(item => item.id === 3)?.image}
-                alt={aboutItems.find(item => item.id === 3)?.title}
-              />
+              <AboutImage item={aboutItems.find((item) => item.id === 3)} />
             </div>
           </div>
 
